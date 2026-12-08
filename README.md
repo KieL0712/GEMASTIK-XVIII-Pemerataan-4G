@@ -1,6 +1,6 @@
 # Pemerataan Sinyal 4G di Indonesia (GEMASTIK XVIII, Penambangan Data)
 
-Analisis kesenjangan cakupan sinyal 4G tingkat desa di Indonesia dengan Gradient Boosting, untuk babak 2 lomba Penambangan Data GEMASTIK XVIII.
+Untuk babak kedua GEMASTIK XVIII, tim kami membandingkan cakupan 4G antarwilayah. Saya menghitung berapa kilometer persegi di tiap desa yang belum mendapat sinyal. Ukuran ini memperlihatkan mengapa sebuah desa besar bisa punya celah layanan yang luas meski sebagian wilayahnya sudah terjangkau.
 
 ## Hasil utama
 
@@ -8,7 +8,7 @@ Data: 81.826 desa di 515 kabupaten/kota dan 34 provinsi, dengan persentase wilay
 
 - Rata-rata desa sudah terjangkau 4G di 90,7% wilayahnya, tetapi hanya 81,9% untuk sinyal berkualitas baik.
 - 17,4% desa memiliki cakupan 4G di bawah 90%, dan 8,6% desa di bawah 50%.
-- Karena desa dengan cakupan rendah umumnya sangat luas, sekitar 800 ribu km² dari 1,79 juta km² total wilayah desa (45%) belum terjangkau 4G. Rata-rata per desa yang tinggi menyembunyikan ketimpangan ini.
+- Karena desa dengan cakupan rendah umumnya sangat luas, sekitar 800 ribu km² dari 1,79 juta km² total wilayah desa (45%) belum terjangkau 4G. Desa kecil dan desa luas mendapat bobot yang sama dalam rata-rata per desa. Dalam hitungan luas, setiap kilometer persegi mendapat bobot yang sama.
 - Skor prioritas pembangunan = (1 − cakupan 4G) × luas desa, yaitu luas wilayah desa yang belum terjangkau. Sepuluh desa teratas ada di Papua, Papua Barat, dan Kalimantan.
 
 ![10 desa dengan wilayah tanpa 4G terluas](docs/desa_prioritas.png)
