@@ -1,10 +1,24 @@
 # Pemerataan Sinyal 4G di Indonesia (GEMASTIK XVIII, Penambangan Data)
 
+## Wilayah mana yang naik prioritas 4G?
+
+Sumatera Selatan berada di urutan ke-11 untuk luas seluruh wilayah tanpa 4G, tetapi naik ke urutan kedua untuk luas permukiman tanpa 4G. Sasaran pembangunan menentukan urutan prioritas.
+
+![Kesenjangan terbesar per provinsi](insights/figure.svg)
+
+[Studi interaktif](https://kiel0712.github.io/sinyal-4g.html?lang=id) · [Tabel hasil](insights/results.csv) · [Kode Python](insights/report.py)
+
+Saya mengalikan masing-masing luas dengan proporsi yang belum terlayani. Setelah mengeluarkan total nasional dan mempertahankan baris data pertama, tersisa 81.827 baris dengan 81.768 kode awal berbeda di 515 kabupaten dan kota.
+
+Beberapa kode berulang. Luas permukiman hanya pendekatan untuk lokasi penduduk. Jumlah penduduk, topografi, dan biaya jaringan tetap perlu ditinjau sebelum memilih lokasi.
+
+Jalankan `python insights/report.py` dari akar repositori untuk menghitung ulang tabel hasil. Gunakan pandas dan openpyxl.
+
 Untuk babak kedua GEMASTIK XVIII, tim kami membandingkan cakupan 4G antarwilayah. Saya menghitung berapa kilometer persegi di tiap desa yang belum mendapat sinyal. Ukuran ini memperlihatkan mengapa sebuah desa besar bisa punya celah layanan yang luas meski sebagian wilayahnya sudah terjangkau.
 
 ## Hasil utama
 
-Data: 81.826 desa di 515 kabupaten/kota dan 34 provinsi, dengan persentase wilayah desa yang terjangkau sinyal 4G.
+Data: 81.827 baris dengan ID lengkap unik (81.768 awalan kode) di 515 kabupaten/kota dan 34 provinsi, dengan persentase wilayah desa yang terjangkau sinyal 4G.
 
 - Rata-rata desa sudah terjangkau 4G di 90,7% wilayahnya, tetapi hanya 81,9% untuk sinyal berkualitas baik.
 - 17,4% desa memiliki cakupan 4G di bawah 90%, dan 8,6% desa di bawah 50%.
@@ -16,8 +30,8 @@ Data: 81.826 desa di 515 kabupaten/kota dan 34 provinsi, dengan persentase wilay
 ## Keterbatasan
 
 - **Model klasifikasi.** Label "sinyal kurang" dibuat dari cakupan 4G semua kualitas (< 90%). Fitur modelnya memuat cakupan 4G sinyal baik, yang berkorelasi 0,87 dengan sumber label. Akurasi sekitar 95% (Random Forest, Gradient Boosting, Regresi Logistik) karena itu lebih banyak mencerminkan kedekatan fitur dengan label daripada kemampuan memprediksi desa yang belum punya data sinyal. Model yang lebih bermakna butuh fitur di luar data sinyal, misalnya kepadatan penduduk, topografi, atau jarak ke menara, yang tidak tersedia di dataset ini.
-- **Baris total.** Baris terakhir file data berisi total nasional, dan notebook belum membuangnya. Akibatnya grafik prioritas di notebook hanya menampilkan 9 desa. Angka dan grafik di README ini dihitung ulang tanpa baris tersebut.
-- **Skor prioritas** hanya memakai luas wilayah, jadi desa luas dengan sedikit penduduk ikut terangkat. Bobot jumlah penduduk atau luas permukiman akan membuat urutannya lebih tepat untuk perencanaan.
+- **Baris sumber.** Notebook lomba dan tabel lama disimpan untuk penelusuran. Perhitungan baru mempertahankan Faithowes di baris data pertama dan menghapus agregat tanpa ID. [Sepuluh wilayah dengan celah terluas](insights/priority.csv) berasal dari perhitungan baru.
+- **Prioritas.** Perhitungan berbasis permukiman berguna untuk menilai cakupan hunian. Luas permukiman tidak sama dengan jumlah penduduk.
 
 ## Isi
 
@@ -26,7 +40,7 @@ Data: 81.826 desa di 515 kabupaten/kota dan 34 provinsi, dengan persentase wilay
 | `notebooks/01_eksplorasi_cakupan_4g.ipynb` | Eksplorasi data cakupan 4G per desa |
 | `notebooks/02_analisis_gradient_boosting_4g.ipynb` | Model Gradient Boosting dan visualisasi desa prioritas |
 | `data/` | Tabel banyaknya desa penerima sinyal internet telepon seluler 4G (`.xlsx`) |
-| `output/ringkasan_nasional.csv` | Ringkasan nasional: jumlah desa, kabupaten/kota, dan provinsi |
+| `output/ringkasan_nasional.csv` | Arsip hasil awal yang masih menyertakan agregat. Gunakan insights/results.csv untuk rekap baru. |
 | `laporan/` | Laporan lomba (`.docx`) |
 
 ## Menjalankan
