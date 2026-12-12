@@ -16,6 +16,21 @@ Jalankan `python insights/report.py` dari akar repositori untuk menghitung ulang
 
 Untuk babak kedua GEMASTIK XVIII, tim kami membandingkan cakupan 4G antarwilayah. Saya menghitung berapa kilometer persegi di tiap desa yang belum mendapat sinyal. Ukuran ini memperlihatkan mengapa sebuah desa besar bisa punya celah layanan yang luas meski sebagian wilayahnya sudah terjangkau.
 
+<!-- detail -->
+### Provinsi mana yang paling naik di lima besar?
+
+Nusa Tenggara Timur berada di urutan ke-18 berdasarkan luas wilayah tanpa 4G dan ketiga berdasarkan luas permukiman tanpa 4G. Sumatera Selatan naik sembilan peringkat. Keduanya masuk lima besar saat fokusnya beralih ke permukiman.
+
+![Celah 4G · peringkat provinsi](insights/detail.svg)
+
+Saya mengurutkan 34 provinsi menurut luas area tanpa sinyal pada batas wilayah di data sumber. Grafik memuat lima kesenjangan permukiman terbesar. Peringkat luas tidak menunjukkan jumlah penduduk terdampak.
+
+[Data grafik](insights/detail.csv) · [Skrip Python](insights/detail.py) · [Buka visualisasi](https://kiel0712.github.io/sinyal-4g.html?lang=id#detail-study)
+
+Jalankan `python insights/detail.py` dari akar repositori untuk menghasilkan kembali tabel ini dari data yang disertakan.
+
+<!-- /detail -->
+
 ## Hasil utama
 
 Data: 81.827 baris dengan ID lengkap unik (81.768 awalan kode) di 515 kabupaten/kota dan 34 provinsi, dengan persentase wilayah desa yang terjangkau sinyal 4G.
